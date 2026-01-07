@@ -1,226 +1,112 @@
-# 🚀 ORGANIZA A GRANA - GUIA COMPLETO DE INSTALAÇÃO
+Dashboard Financeiro Premium
+Sistema completo de gestão financeira pessoal com design minimalista e recursos avançados.
 
-## 📋 PASSO A PASSO PARA PUBLICAR NO VERCEL
+Sobre
+Aplicação web progressiva (PWA) para controle financeiro pessoal e familiar. Funciona offline, com dados salvos localmente no navegador (LocalStorage).
 
-### ✅ OPÇÃO 1: DEPLOY DIRETO (MAIS FÁCIL)
+Recursos
+Dashboard
+KPIs visuais (Receitas, Despesas, Saldo, Investimentos)
 
-#### 1️⃣ Acesse o Vercel
-- Vá em: https://vercel.com
-- Clique em **"Sign Up"** (ou "Login" se já tiver conta)
-- Faça login com GitHub, GitLab ou Email
+Fluxo de caixa preditivo de 12 meses
 
-#### 2️⃣ Crie um Novo Projeto
-- Clique no botão **"Add New..."** no canto superior direito
-- Selecione **"Project"**
+Gráfico de evolução mensal
 
-#### 3️⃣ Faça Upload dos Arquivos
-- Na tela de criação, clique em **"Browse"** ou arraste os arquivos
-- Faça upload dos 4 arquivos:
-  - ✅ index.html
-  - ✅ app.js
-  - ✅ manifest.json
-  - ✅ sw.js
+Seletor de período
 
-#### 4️⃣ Configure o Projeto
-- **Project Name**: organiza-a-grana (ou o nome que quiser)
-- **Framework Preset**: Other (deixe como está)
-- **Root Directory**: ./ (deixe como está)
+Transações
+Cadastro de receitas e despesas
 
-#### 5️⃣ Deploy!
-- Clique em **"Deploy"**
-- Aguarde 30-60 segundos
-- ✅ PRONTO! Seu app está no ar!
+Categorização automática
 
-#### 6️⃣ Acesse seu App
-- O Vercel vai gerar uma URL tipo: `https://organiza-a-grana.vercel.app`
-- Clique no link e teste!
+Transações recorrentes (diária, semanal, mensal, anual)
 
----
+Calendário de pagamentos
 
-### ✅ OPÇÃO 2: DEPLOY VIA GITHUB (RECOMENDADO)
+Notificações de vencimento
 
-#### 1️⃣ Crie um Repositório no GitHub
-- Vá em: https://github.com/new
-- Nome do repositório: **organiza-a-grana**
-- Deixe como **Public**
-- Clique em **"Create repository"**
+Filtros por categoria, status e tipo
 
-#### 2️⃣ Faça Upload dos Arquivos no GitHub
-- Na página do repositório, clique em **"uploading an existing file"**
-- Arraste os 4 arquivos:
-  - ✅ index.html
-  - ✅ app.js
-  - ✅ manifest.json
-  - ✅ sw.js
-- Clique em **"Commit changes"**
+Gestão
+Controle de cartões de crédito
 
-#### 3️⃣ Conecte o Vercel ao GitHub
-- Vá em: https://vercel.com
-- Faça login
-- Clique em **"Add New..."** → **"Project"**
-- Clique em **"Import Git Repository"**
-- Selecione seu repositório **organiza-a-grana**
+Acompanhamento de investimentos
 
-#### 4️⃣ Configure e Deploy
-- **Framework Preset**: Other
-- Clique em **"Deploy"**
-- Aguarde o deploy finalizar
+Metas financeiras com progresso visual
 
-#### 5️⃣ Pronto!
-- Seu app está no ar!
-- URL: `https://organiza-a-grana.vercel.app`
+Gestão de dívidas e parcelamentos
 
----
+Controle familiar de despesas
 
-## 🎯 COMO TESTAR LOCALMENTE (ANTES DE PUBLICAR)
+Exportação
+PDF (relatório completo)
 
-### Método 1: Abrir direto no navegador
-1. Baixe os 4 arquivos
-2. Coloque todos na mesma pasta
-3. Clique duas vezes no **index.html**
-4. O app vai abrir no navegador
+Excel/CSV (dados tabulares)
 
-⚠️ **ATENÇÃO**: Algumas funcionalidades (como PWA) só funcionam quando hospedado online!
+WhatsApp (resumo formatado)
 
-### Método 2: Usar um servidor local
-1. Instale o Python (se não tiver)
-2. Abra o terminal/prompt na pasta dos arquivos
-3. Execute:
-   ```bash
-   python -m http.server 8000
-   ```
-4. Abra o navegador em: `http://localhost:8000`
+Email (via EmailJS)
 
----
+Backup JSON
 
-## 🔧 PROBLEMAS COMUNS E SOLUÇÕES
+Extras
+Chatbot financeiro integrado
 
-### ❌ "Não consigo clicar nas abas"
-**Solução**: Certifique-se de que o arquivo **app.js** está na mesma pasta que o **index.html**
+Sistema de notificações do navegador
 
-### ❌ "Não consigo adicionar transações"
-**Solução**: 
-1. Abra o Console do navegador (F12)
-2. Veja se há erros em vermelho
-3. Certifique-se de que todos os 4 arquivos estão na mesma pasta
+Funciona 100% offline
 
-### ❌ "O app não está salvando os dados"
-**Solução**: O app usa LocalStorage. Certifique-se de que:
-- Não está em modo anônimo/privado
-- O navegador permite LocalStorage
+Instalável como app (PWA)
 
-### ❌ "O PWA não está funcionando"
-**Solução**: PWA só funciona quando hospedado online (Vercel, Netlify, etc.)
+Tecnologias
+HTML5, CSS3, JavaScript (ES6+)
 
----
+Chart.js (gráficos)
 
-## 📱 COMO INSTALAR COMO APP NO CELULAR
+jsPDF (geração de PDF)
 
-### Android (Chrome)
-1. Abra o app no Chrome
-2. Clique nos 3 pontinhos (⋮)
-3. Selecione **"Adicionar à tela inicial"**
-4. Pronto! Agora você tem um ícone na tela inicial
+Font Awesome (ícones)
 
-### iPhone (Safari)
-1. Abra o app no Safari
-2. Clique no botão de compartilhar (□↑)
-3. Selecione **"Adicionar à Tela de Início"**
-4. Pronto!
+Service Worker (PWA)
 
----
+LocalStorage (persistência)
 
-## 🎨 COMO PERSONALIZAR
+Instalação
+Local
+# Clone o repositório
+git clone https://github.com/seu-usuario/dashboard-financeiro.git
 
-### Mudar o nome do app
-1. Abra o arquivo **index.html**
-2. Procure por "Organiza a Grana"
-3. Substitua pelo nome que quiser
+# Abra index.html no navegador
+# Ou use um servidor local:
+python -m http.server 8000
+Deploy no Vercel
+npm i -g vercel
+vercel --prod
+Ou conecte o repositório diretamente no painel do Vercel.
 
-### Mudar as cores
-1. Abra o arquivo **index.html**
-2. Procure por `:root {`
-3. Altere as cores:
-   ```css
-   --primary: #6366f1;  /* Cor principal */
-   --success: #10b981;  /* Verde */
-   --danger: #ef4444;   /* Vermelho */
-   ```
+Estrutura
+├── index.html          # Interface principal
+├── app.js              # Lógica da aplicação
+├── manifest.json       # Configuração PWA
+├── sw.js              # Service Worker
+└── README.md          # Este arquivo
+Uso
+Abra a aplicação no navegador
 
-### Adicionar mais categorias
-1. Abra o arquivo **index.html**
-2. Procure por `<select class="form-control" id="categoria"`
-3. Adicione mais opções:
-   ```html
-   <option value="Nova Categoria">Nova Categoria</option>
-   ```
+Adicione transações pelo botão "➕ Nova Transação"
 
----
+Configure cartões, metas e investimentos
 
-## 💰 COMO VENDER ESTE PRODUTO
+Ative notificações para lembretes
 
-### Preço Sugerido
-- **Produto único**: R$ 47 - R$ 97
-- **Com suporte**: R$ 147 - R$ 197
-- **Licença comercial**: R$ 297 - R$ 497
+Exporte relatórios quando necessário
 
-### Onde Vender
-1. **Hotmart** - https://hotmart.com
-2. **Monetizze** - https://monetizze.com.br
-3. **Eduzz** - https://eduzz.com
-4. **Kiwify** - https://kiwify.com.br
+Configuração Opcional
+EmailJS (envio de emails)
+Crie conta em emailjs.com
 
-### Como Entregar ao Cliente
-1. Hospede no Vercel (gratuito)
-2. Crie uma URL personalizada (ex: `cliente-nome.vercel.app`)
-3. Envie o link + instruções de uso
-4. OU: Envie os 4 arquivos em um ZIP
+Configure suas credenciais em app.js:
 
-### Diferenciais para Vender
-✅ **100% Offline** - Funciona sem internet após instalado  
-✅ **Privacidade Total** - Dados salvos apenas no dispositivo  
-✅ **Sem Mensalidade** - Pagamento único  
-✅ **Instalável** - Funciona como app nativo  
-✅ **Responsivo** - Funciona em celular, tablet e PC  
-✅ **Profissional** - Design moderno estilo Notion  
-
----
-
-## 📞 SUPORTE
-
-### Problemas Técnicos
-- Verifique se todos os 4 arquivos estão na mesma pasta
-- Abra o Console do navegador (F12) para ver erros
-- Teste em outro navegador (Chrome, Firefox, Edge)
-
-### Dúvidas sobre Hospedagem
-- Vercel: https://vercel.com/docs
-- Netlify: https://docs.netlify.com
-
----
-
-## 📄 LICENÇA
-
-Este produto pode ser:
-- ✅ Usado para fins pessoais
-- ✅ Vendido como produto digital
-- ✅ Personalizado para clientes
-- ✅ Hospedado em múltiplos domínios
-
----
-
-## 🎉 PRONTO PARA USAR!
-
-Agora você tem um **Dashboard Financeiro Premium** completo e funcional!
-
-**Próximos passos:**
-1. ✅ Faça o deploy no Vercel
-2. ✅ Teste todas as funcionalidades
-3. ✅ Personalize as cores e nome
-4. ✅ Comece a vender!
-
----
-
-**Desenvolvido com ❤️ para empreendedores digitais**
-
-🚀 **Boa sorte com suas vendas!**
+emailjs.send('SEU_SERVICE_ID', 'SEU_TEMPLATE_ID', params, 'SUA_PUBLIC_KEY');
+Licença
+MIT
