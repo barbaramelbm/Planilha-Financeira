@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organiza a Grana - Dashboard Financeiro Premium</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .month-selector {
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* CARDS KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .kpi-change {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: var(--danger); }
+
+        /* SEÇÕES */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* TABELA */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* FILTROS */
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--text);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 2000;
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                Organiza a Grana
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a class="nav-link active" onclick="navigateTo('dashboard')">
+                            <i class="fas fa-chart-line"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('organizacao')">
+                            <i class="fas fa-calendar-check"></i>
+                            Organização
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('lancamentos')">
+                            <i class="fas fa-exchange-alt"></i>
+                            Lançamentos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('fluxo')">
+                            <i class="fas fa-chart-area"></i>
+                            Fluxo de Caixa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('cartoes')">
+                            <i class="fas fa-credit-card"></i>
+                            Cartões
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('investimentos')">
+                            <i class="fas fa-chart-pie"></i>
+                            Investimentos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('metas')">
+                            <i class="fas fa-bullseye"></i>
+                            Metas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('recorrentes')">
+                            <i class="fas fa-redo"></i>
+                            Recorrentes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('relatorios')">
+                            <i class="fas fa-file-alt"></i>
+                            Relatórios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('familia')">
+                            <i class="fas fa-users"></i>
+                            Família
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="navigateTo('configuracoes')">
+                            <i class="fas fa-cog"></i>
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <select class="month-selector" id="monthSelector" onchange="changeMonth()">
+                        <option value="2026-01">Janeiro 2026</option>
+                        <option value="2026-02">Fevereiro 2026</option>
+                        <option value="2026-03">Março 2026</option>
+                        <option value="2026-04">Abril 2026</option>
+                        <option value="2026-05">Maio 2026</option>
+                        <option value="2026-06">Junho 2026</option>
+                        <option value="2026-07">Julho 2026</option>
+                        <option value="2026-08">Agosto 2026</option>
+                        <option value="2026-09">Setembro 2026</option>
+                        <option value="2026-10">Outubro 2026</option>
+                        <option value="2026-11">Novembro 2026</option>
+                        <option value="2026-12">Dezembro 2026</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="openModal('transactionModal')">
+                        <i class="fas fa-plus"></i>
+                        Nova Transação
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEÇÃO: DASHBOARD -->
+            <section class="section active" id="dashboard">
+                <!-- KPIs -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Receitas</span>
+                            <div class="kpi-icon" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-receitas">R$ 0,00</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Mês atual</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Despesas</span>
+                            <div class="kpi-icon" style="background: #fee2e2; color: #991b1b;">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-despesas">R$ 0,00</div>
+                        <div class="kpi-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>Mês atual</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Saldo</span>
+                            <div class="kpi-icon" style="background: #dbeafe; color: #1e40af;">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-saldo">R$ 0,00</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-check"></i>
+                            <span>Saldo do mês</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Investimentos</span>
+                            <div class="kpi-icon" style="background: #fef3c7; color: #92400e;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-investimentos">R$ 0,00</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Total investido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico -->
+                <div class="card">
+                    <h3 class="card-title">Evolução Financeira</h3>
+                    <canvas id="evolutionChart" height="80"></canvas>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: ORGANIZAÇÃO -->
+            <section class="section" id="organizacao">
+                <div class="card">
+                    <h3 class="card-title">Organização do Mês</h3>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="applyFilter('todos')">Todos</button>
+                        <button class="filter-btn" onclick="applyFilter('fixos')">Fixos</button>
+                        <button class="filter-btn" onclick="applyFilter('variaveis')">Variáveis</button>
+                        <button class="filter-btn" onclick="applyFilter('essencial')">Essencial</button>
+                        <button class="filter-btn" onclick="applyFilter('nao-essencial')">Não Essencial</button>
+                        <button class="filter-btn" onclick="applyFilter('pago')">Pago</button>
+                        <button class="filter-btn" onclick="applyFilter('pendente')">Pendente</button>
+                        <button class="filter-btn" onclick="applyFilter('atrasado')">Atrasado</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="organizacao-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Origem</th>
+                                    <th>Status</th>
+                                    <th>Prioridade</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="organizacao-tbody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px;">
+                                        Nenhuma transação encontrada
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: LANÇAMENTOS -->
+            <section class="section" id="lancamentos">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Receitas</div>
+                        <div class="kpi-value" id="lanc-receitas">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Despesas</div>
+                        <div class="kpi-value" id="lanc-despesas">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Custos Fixos</div>
+                        <div class="kpi-value" id="lanc-fixos">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Custos Variáveis</div>
+                        <div class="kpi-value" id="lanc-variaveis">R$ 0,00</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Todas as Transações</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Tipo</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Status</th>
+                                    <th>Valor</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lancamentos-tbody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px;">
+                                        Nenhuma transação cadastrada
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: FLUXO DE CAIXA -->
+            <section class="section" id="fluxo">
+                <div class="card">
+                    <h3 class="card-title">Fluxo de Caixa Diário</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Dia</th>
+                                    <th>Entradas</th>
+                                    <th>Saídas</th>
+                                    <th>Saldo Final</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fluxo-tbody">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 40px;">
+                                        Carregando fluxo de caixa...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: CARTÕES -->
+            <section class="section" id="cartoes">
+                <div class="card">
+                    <h3 class="card-title">Meus Cartões</h3>
+                    <div id="cartoes-list">
+                        <p style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nenhum cartão cadastrado
+                        </p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('cartaoModal')">
+                        <i class="fas fa-plus"></i>
+                        Adicionar Cartão
+                    </button>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: INVESTIMENTOS -->
+            <section class="section" id="investimentos">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Investido</div>
+                        <div class="kpi-value" id="inv-total">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Rendimento</div>
+                        <div class="kpi-value" id="inv-rendimento">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Rentabilidade</div>
+                        <div class="kpi-value" id="inv-rentabilidade">0%</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Portfólio</h3>
+                    <div id="investimentos-list">
+                        <p style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nenhum investimento cadastrado
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: METAS -->
+            <section class="section" id="metas">
+                <div class="card">
+                    <h3 class="card-title">Metas & Sonhos</h3>
+                    <div id="metas-list">
+                        <p style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nenhuma meta cadastrada
+                        </p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('metaModal')">
+                        <i class="fas fa-plus"></i>
+                        Nova Meta
+                    </button>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: RECORRENTES -->
+            <section class="section" id="recorrentes">
+                <div class="card">
+                    <h3 class="card-title">Lançamentos Recorrentes</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">
+                        Configure transações que se repetem automaticamente todos os meses
+                    </p>
+                    <div id="recorrentes-list">
+                        <p style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nenhuma transação recorrente cadastrada
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: RELATÓRIOS -->
+            <section class="section" id="relatorios">
+                <div class="card">
+                    <h3 class="card-title">Relatórios</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <button class="btn btn-primary" onclick="exportarPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            Exportar PDF
+                        </button>
+                        <button class="btn btn-primary" onclick="exportarExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            Exportar Excel
+                        </button>
+                        <button class="btn btn-primary" onclick="compartilharWhatsApp()">
+                            <i class="fab fa-whatsapp"></i>
+                            Compartilhar WhatsApp
+                        </button>
+                        <button class="btn btn-primary" onclick="openModal('emailModal')">
+                            <i class="fas fa-envelope"></i>
+                            Enviar por Email
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: FAMÍLIA -->
+            <section class="section" id="familia">
+                <div class="card">
+                    <h3 class="card-title">Gestão Familiar</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">
+                        Gerencie as finanças compartilhadas da família
+                    </p>
+                    <div id="familia-list">
+                        <p style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nenhum membro cadastrado
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: CONFIGURAÇÕES -->
+            <section class="section" id="configuracoes">
+                <div class="card">
+                    <h3 class="card-title">Configurações</h3>
+                    <div class="form-group">
+                        <label class="form-label">Moeda</label>
+                        <select class="form-control">
+                            <option>Real (R$)</option>
+                            <option>Dólar (US$)</option>
+                            <option>Euro (€)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dia de fechamento</label>
+                        <input type="number" class="form-control" value="1" min="1" max="31">
+                    </div>
+                    <button class="btn btn-primary">Salvar Configurações</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: NOVA TRANSAÇÃO -->
+    <div class="modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nova Transação</h3>
+                <button class="close-modal" onclick="closeModal('transactionModal')">&times;</button>
+            </div>
+            <form id="transactionForm" onsubmit="saveTransaction(event)">
+                <div class="form-group">
+                    <label class="form-label">Tipo</label>
+                    <select class="form-control" id="tipo" required>
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Data</label>
+                    <input type="date" class="form-control" id="data" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Valor</label>
+                    <input type="number" class="form-control" id="valor" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descrição</label>
+                    <input type="text" class="form-control" id="descricao" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Categoria</label>
+                    <select class="form-control" id="categoria" required>
+                        <option value="Moradia">Moradia</option>
+                        <option value="Energia">Energia</option>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Assinaturas">Assinaturas</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Origem</label>
+                    <select class="form-control" id="origem">
+                        <option value="Fixa">Fixa</option>
+                        <option value="Variável">Variável</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="form-control" id="status">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Pago">Pago</option>
+                        <option value="Recebido">Recebido</option>
+                        <option value="Atrasado">Atrasado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pessoa</label>
+                    <select class="form-control" id="pessoa">
+                        <option value="Você">Você</option>
+                        <option value="Cônjuge">Cônjuge</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Prioridade</label>
+                    <select class="form-control" id="prioridade">
+                        <option value="Essencial">Essencial</option>
+                        <option value="Não Essencial">Não Essencial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Recorrência</label>
+                    <select class="form-control" id="recorrencia">
+                        <option value="Única">Única</option>
+                        <option value="Mensal">Mensal</option>
+                        <option value="Anual">Anual</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: NOVO CARTÃO -->
+    <div class="modal" id="cartaoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Novo Cartão</h3>
+                <button class="close-modal" onclick="closeModal('cartaoModal')">&times;</button>
+            </div>
+            <form id="cartaoForm" onsubmit="saveCartao(event)">
+                <div class="form-group">
+                    <label class="form-label">Nome do Cartão</label>
+                    <input type="text" class="form-control" id="cartao-nome" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Limite</label>
+                    <input type="number" class="form-control" id="cartao-limite" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: NOVA META -->
+    <div class="modal" id="metaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nova Meta</h3>
+                <button class="close-modal" onclick="closeModal('metaModal')">&times;</button>
+            </div>
+            <form id="metaForm" onsubmit="saveMeta(event)">
+                <div class="form-group">
+                    <label class="form-label">Nome da Meta</label>
+                    <input type="text" class="form-control" id="meta-nome" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Valor Alvo</label>
+                    <input type="number" class="form-control" id="meta-valor" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Valor Atual</label>
+                    <input type="number" class="form-control" id="meta-atual" step="0.01" value="0">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EMAIL -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Enviar por Email</h3>
+                <button class="close-modal" onclick="closeModal('emailModal')">&times;</button>
+            </div>
+            <form onsubmit="enviarEmail(event)">
+                <div class="form-group">
+                    <label class="form-label">Seu Email</label>
+                    <input type="email" class="form-control" id="email-destino" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
